@@ -1,0 +1,39 @@
+transaction_id,transaction_date,customer_id,amount_bdt,payment_method,failed_attempts,account_age_days,identity_status,review_status
+TXN1001,2026-01-05,CUST001,4500,Card,0,420,Verified,Not Reviewed
+TXN1002,2026-01-14,CUST002,12000,Mobile Banking,0,365,Verified,Not Reviewed
+TXN1003,2026-01-27,CUST003,35000,Bank Transfer,1,900,Verified,Not Reviewed
+TXN1004,2026-02-08,CUST004,780,Mobile Banking,0,150,Verified,Not Reviewed
+TXN1005,2026-02-19,CUST005,56000,Card,0,610,Verified,Confirmed Legitimate
+TXN1006,2026-03-03,CUST001,9800,Card,2,477,Verified,Not Reviewed
+TXN1007,2026-04-11,CUST006,22500,Bank Transfer,0,1200,Verified,Not Reviewed
+TXN1008,2026-05-22,CUST007,3200,Mobile Banking,1,75,Verified,Not Reviewed
+TXN1009,2026-01-09,CUST008,185000,Bank Transfer,0,800,Verified,Not Reviewed
+TXN1010,2026-02-02,CUST009,15000,Card,4,500,Verified,Not Reviewed
+TXN1011,2026-02-24,CUST010,6400,Mobile Banking,0,12,Verified,Not Reviewed
+TXN1012,2026-03-15,CUST011,27000,Card,1,300,Pending,Not Reviewed
+TXN1013,2026-04-02,CUST012,41000,Bank Transfer,0,260,Missing,Not Reviewed
+TXN1014,2026-06-10,CUST013,240000,Card,0,1500,Verified,Confirmed Legitimate
+TXN1015,2026-01-21,CUST014,130000,Bank Transfer,0,400,Pending,Not Reviewed
+TXN1016,2026-02-12,CUST015,9500,Mobile Banking,3,8,Verified,Not Reviewed
+TXN1017,2026-03-26,CUST016,175000,Card,4,25,Verified,Confirmed Suspicious
+TXN1018,2026-05-04,CUST017,160000,Mobile Banking,6,200,Missing,Inconclusive
+TXN1019,2026-06-01,CUST018,220000,Bank Transfer,5,5,Missing,Confirmed Suspicious
+TXN1020,2026-02-15,CUST019,100000,Card,0,700,Verified,Not Reviewed
+TXN1021,2026-02-16,CUST020,100001,Card,0,700,Verified,Not Reviewed
+TXN1022,2026-04-18,CUST004,20000,Bank Transfer,2,219,Verified,Not Reviewed
+TXN1023,2026-04-19,CUST022,20000,Bank Transfer,3,500,Verified,Not Reviewed
+TXN1024,2026-05-10,CUST023,18000,Mobile Banking,0,30,Verified,Not Reviewed
+TXN1025,2026-05-11,CUST024,18000,Mobile Banking,0,29,Verified,Not Reviewed
+TXN1026,2026-03-20,CUST025,14000,Card,0,350,Verified,Not Reviewed
+TXN1026,2026-03-21,CUST026,88000,Mobile Banking,1,90,Pending,Not Reviewed
+,2026-04-05,CUST027,7500,Card,0,220,Verified,Not Reviewed
+TXN1029,2026-04-14,CUST028,-2500,Bank Transfer,0,400,Verified,Not Reviewed
+TXN1030,2026-04-25,CUST029,12k,Card,0,310,Verified,Not Reviewed
+TXN1031,2026-05-03,CUST030,9000,Mobile Banking,-1,180,Verified,Not Reviewed
+TXN1032,2026-05-15,CUST031,16000,Card,2.5,260,Verified,Not Reviewed
+TXN1033,15/05/2026,CUST032,11000,Bank Transfer,0,500,Verified,Not Reviewed
+TXN1034,2026-02-30,CUST033,25000,Card,0,600,Verified,Not Reviewed
+TXN1035,2026-06-07,CUST034,30000,Cash,0,450,Verified,
+TXN1036,2026-06-12,CUST035,19000,Card,0,-15,Verified,Not Reviewed
+TXN1037,2026-06-15,CUST036,8500,Mobile Banking,0,240,Unverified,Not Reviewed
+TXN1038,2026-06-18,CUST037,,Card,0,310,Verified,Not Reviewed
