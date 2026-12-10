@@ -9,38 +9,27 @@ REQUIRED_COLUMNS = [
     "payment_method",
     "failed_attempts",
     "account_age_days",
-    "identity_status",
-    "review_status",
+    "identity_status"
 ]
 
 # Values accepted in selected columns.
 PAYMENT_METHODS = ["Card", "Mobile Banking", "Bank Transfer"]
 IDENTITY_STATUSES = ["Verified", "Pending", "Missing"]
-REVIEW_STATUSES = [
-    "Not Reviewed",
-    "Confirmed Suspicious",
-    "Confirmed Legitimate",
-    "Inconclusive",
-]
 
-DATE_FORMAT = "%Y-%m-%d"
+DATE_FORMAT = "%m/%d/%Y"
 
 # Regex patterns check the format (shape) of each value.
 # re.fullmatch is used, so the entire value must match the pattern.
 FIELD_FORMATS = {
     "transaction_id": r"TXN\d{4,}",
-    "transaction_date": r"\d{4}-\d{2}-\d{2}",
+    "transaction_date": r"\d{1,2}/\d{1,2}/\d{4}",
     "customer_id": r"CUST\d{3,}",
     "amount_bdt": r"\d+(\.\d{1,2})?",
     "payment_method": r"Card|Mobile Banking|Bank Transfer",
     "failed_attempts": r"\d+",
     "account_age_days": r"\d+",
-    "identity_status": r"Verified|Pending|Missing",
-    "review_status": r"Not Reviewed|Confirmed Suspicious|Confirmed Legitimate|Inconclusive",
+    "identity_status": r"Verified|Pending|Missing"
 }
-
-# review_status may be blank, but a nonblank value must match its regex.
-OPTIONAL_FIELDS = ["review_status"]
 
 STATUS_VALID = "Valid"
 STATUS_INVALID = "Invalid"

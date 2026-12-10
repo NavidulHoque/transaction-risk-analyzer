@@ -70,8 +70,6 @@ Regex (regular expression) patterns in `config.py` check whether text follows th
 
 The validator uses Pandas `str.fullmatch()` so the entire value must match. Regex checks the date's shape; Pandas separately checks that the date exists on the calendar (for example, it rejects 30 February).
 
-A blank `review_status` is allowed. If it is not blank, it must match one of the allowed review outcomes.
-
 ## 6. Run the project
 
 Install the dependency:

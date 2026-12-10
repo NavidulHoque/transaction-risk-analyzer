@@ -5,7 +5,6 @@ import pandas as pd
 from config import (
     DATE_FORMAT,
     FIELD_FORMATS,
-    OPTIONAL_FIELDS,
     STATUS_INVALID,
     STATUS_VALID,
 )
@@ -26,8 +25,7 @@ class TransactionValidator:
 
             for index_row in table.index:
                 if blank_rows.loc[index_row]:
-                    if column not in OPTIONAL_FIELDS:
-                        problems[index_row].append(f"{column} is missing")
+                    problems[index_row].append(f"{column} is missing")
 
                 elif wrong_format_rows.loc[index_row]:
                     problems[index_row].append(

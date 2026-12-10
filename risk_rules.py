@@ -56,7 +56,7 @@ class TransactionRiskAnalyzer:
                 row_reasons.append("Identity verification issue")
             reasons.append("; ".join(row_reasons))
 
-        # Invalid records are kept, but their scoring fields remain blank.
+        # Preserve risk indicators from every rule that can be evaluated.
         result["risk_score"] = scores.astype("Int64")
         result["triggered_rules"] = reasons
         result["flagged"] = [
