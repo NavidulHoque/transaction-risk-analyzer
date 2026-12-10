@@ -1,0 +1,39 @@
+transaction_id,transaction_date,customer_id,amount_bdt,payment_method,failed_attempts,account_age_days,identity_status,review_status,risk_score,review_priority,triggered_rules,flagged,screening_status,data_quality_issues
+TXN1001,2026-01-05,CUST001,4500,Card,0,420,Verified,Not Reviewed,0,Low Priority,,No,Valid,
+TXN1002,2026-01-14,CUST002,12000,Mobile Banking,0,365,Verified,Not Reviewed,0,Low Priority,,No,Valid,
+TXN1003,2026-01-27,CUST003,35000,Bank Transfer,1,900,Verified,Not Reviewed,0,Low Priority,,No,Valid,
+TXN1004,2026-02-08,CUST004,780,Mobile Banking,0,150,Verified,Not Reviewed,0,Low Priority,,No,Valid,
+TXN1005,2026-02-19,CUST005,56000,Card,0,610,Verified,Confirmed Legitimate,0,Low Priority,,No,Valid,
+TXN1006,2026-03-03,CUST001,9800,Card,2,477,Verified,Not Reviewed,0,Low Priority,,No,Valid,
+TXN1007,2026-04-11,CUST006,22500,Bank Transfer,0,1200,Verified,Not Reviewed,0,Low Priority,,No,Valid,
+TXN1008,2026-05-22,CUST007,3200,Mobile Banking,1,75,Verified,Not Reviewed,0,Low Priority,,No,Valid,
+TXN1009,2026-01-09,CUST008,185000,Bank Transfer,0,800,Verified,Not Reviewed,2,Moderate Priority,Large transaction amount,Yes,Valid,
+TXN1010,2026-02-02,CUST009,15000,Card,4,500,Verified,Not Reviewed,2,Moderate Priority,Multiple failed attempts,Yes,Valid,
+TXN1011,2026-02-24,CUST010,6400,Mobile Banking,0,12,Verified,Not Reviewed,1,Low Priority,New account,Yes,Valid,
+TXN1012,2026-03-15,CUST011,27000,Card,1,300,Pending,Not Reviewed,2,Moderate Priority,Identity verification issue,Yes,Valid,
+TXN1013,2026-04-02,CUST012,41000,Bank Transfer,0,260,Missing,Not Reviewed,2,Moderate Priority,Identity verification issue,Yes,Valid,
+TXN1014,2026-06-10,CUST013,240000,Card,0,1500,Verified,Confirmed Legitimate,2,Moderate Priority,Large transaction amount,Yes,Valid,
+TXN1015,2026-01-21,CUST014,130000,Bank Transfer,0,400,Pending,Not Reviewed,4,High Priority,Large transaction amount; Identity verification issue,Yes,Valid,
+TXN1016,2026-02-12,CUST015,9500,Mobile Banking,3,8,Verified,Not Reviewed,3,Moderate Priority,Multiple failed attempts; New account,Yes,Valid,
+TXN1017,2026-03-26,CUST016,175000,Card,4,25,Verified,Confirmed Suspicious,5,High Priority,Large transaction amount; Multiple failed attempts; New account,Yes,Valid,
+TXN1018,2026-05-04,CUST017,160000,Mobile Banking,6,200,Missing,Inconclusive,6,Very High Priority,Large transaction amount; Multiple failed attempts; Identity verification issue,Yes,Valid,
+TXN1019,2026-06-01,CUST018,220000,Bank Transfer,5,5,Missing,Confirmed Suspicious,7,Very High Priority,Large transaction amount; Multiple failed attempts; New account; Identity verification issue,Yes,Valid,
+TXN1020,2026-02-15,CUST019,100000,Card,0,700,Verified,Not Reviewed,0,Low Priority,,No,Valid,
+TXN1021,2026-02-16,CUST020,100001,Card,0,700,Verified,Not Reviewed,2,Moderate Priority,Large transaction amount,Yes,Valid,
+TXN1022,2026-04-18,CUST004,20000,Bank Transfer,2,219,Verified,Not Reviewed,0,Low Priority,,No,Valid,
+TXN1023,2026-04-19,CUST022,20000,Bank Transfer,3,500,Verified,Not Reviewed,2,Moderate Priority,Multiple failed attempts,Yes,Valid,
+TXN1024,2026-05-10,CUST023,18000,Mobile Banking,0,30,Verified,Not Reviewed,0,Low Priority,,No,Valid,
+TXN1025,2026-05-11,CUST024,18000,Mobile Banking,0,29,Verified,Not Reviewed,1,Low Priority,New account,Yes,Valid,
+TXN1026,2026-03-20,CUST025,14000,Card,0,350,Verified,Not Reviewed,0,Low Priority,,No,Invalid,transaction_id is duplicated
+TXN1026,2026-03-21,CUST026,88000,Mobile Banking,1,90,Pending,Not Reviewed,2,Moderate Priority,Identity verification issue,Yes,Invalid,transaction_id is duplicated
+,2026-04-05,CUST027,7500,Card,0,220,Verified,Not Reviewed,0,Low Priority,,No,Invalid,transaction_id is missing
+TXN1029,2026-04-14,CUST028,-2500,Bank Transfer,0,400,Verified,Not Reviewed,0,Low Priority,,No,Invalid,amount_bdt has an invalid format or value
+TXN1030,2026-04-25,CUST029,12k,Card,0,310,Verified,Not Reviewed,0,Low Priority,,No,Invalid,amount_bdt has an invalid format or value
+TXN1031,2026-05-03,CUST030,9000,Mobile Banking,-1,180,Verified,Not Reviewed,0,Low Priority,,No,Invalid,failed_attempts has an invalid format or value
+TXN1032,2026-05-15,CUST031,16000,Card,2.5,260,Verified,Not Reviewed,0,Low Priority,,No,Invalid,failed_attempts has an invalid format or value
+TXN1033,15/05/2026,CUST032,11000,Bank Transfer,0,500,Verified,Not Reviewed,0,Low Priority,,No,Invalid,transaction_date has an invalid format or value; transaction_date is not a real calendar date
+TXN1034,2026-02-30,CUST033,25000,Card,0,600,Verified,Not Reviewed,0,Low Priority,,No,Invalid,transaction_date is not a real calendar date
+TXN1035,2026-06-07,CUST034,30000,Cash,0,450,Verified,,0,Low Priority,,No,Invalid,payment_method has an invalid format or value
+TXN1036,2026-06-12,CUST035,19000,Card,0,-15,Verified,Not Reviewed,1,Low Priority,New account,Yes,Invalid,account_age_days has an invalid format or value
+TXN1037,2026-06-15,CUST036,8500,Mobile Banking,0,240,Unverified,Not Reviewed,0,Low Priority,,No,Invalid,identity_status has an invalid format or value
+TXN1038,2026-06-18,CUST037,,Card,0,310,Verified,Not Reviewed,0,Low Priority,,No,Invalid,amount_bdt is missing

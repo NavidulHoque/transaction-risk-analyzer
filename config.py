@@ -1,16 +1,7 @@
-"""Configuration and schema constants for the Financial Transaction Risk & Review Analyzer.
+"""Project settings: column names, allowed values, regex patterns and risk rules."""
 
-Schema constants describe what a valid input file looks like.
-RiskConfig holds the tunable screening settings (thresholds, weights, priority bands).
-"""
-
-from dataclasses import dataclass
-
-# ---------------------------------------------------------------------------
-# Schema constants (spec sections 6.1 and 6.2)
-# Tuples are used instead of lists because they cannot be modified by accident.
-# ---------------------------------------------------------------------------
-REQUIRED_COLUMNS = (
+# Every CSV file must contain these columns.
+REQUIRED_COLUMNS = [
     "transaction_id",
     "transaction_date",
     "customer_id",
@@ -20,80 +11,58 @@ REQUIRED_COLUMNS = (
     "account_age_days",
     "identity_status",
     "review_status",
-)
+]
 
-PAYMENT_METHODS = ("Card", "Mobile Banking", "Bank Transfer")
-IDENTITY_STATUSES = ("Verified", "Pending", "Missing")
-
-# A blank review_status is also allowed by the spec (outcome unknown).
-# It is intentionally not listed here; the validator will treat blank as a
-# permitted "unknown" value explicitly.
-REVIEW_STATUSES = (
+# Values accepted in selected columns.
+PAYMENT_METHODS = ["Card", "Mobile Banking", "Bank Transfer"]
+IDENTITY_STATUSES = ["Verified", "Pending", "Missing"]
+REVIEW_STATUSES = [
     "Not Reviewed",
     "Confirmed Suspicious",
     "Confirmed Legitimate",
     "Inconclusive",
-)
+]
 
-DATE_FORMAT = "%Y-%m-%d"  # YYYY-MM-DD
+DATE_FORMAT = "%Y-%m-%d"
 
-# Review outcomes that count as a "known" historical outcome (FR-08).
-# "Not Reviewed" and a blank value mean the outcome is not known.
-KNOWN_OUTCOMES = ("Confirmed Suspicious", "Confirmed Legitimate", "Inconclusive")
+# Regex patterns check the format (shape) of each value.
+# re.fullmatch is used, so the entire value must match the pattern.
+FIELD_FORMATS = {
+    "transaction_id": r"TXN\d{4,}",
+    "transaction_date": r"\d{4}-\d{2}-\d{2}",
+    "customer_id": r"CUST\d{3,}",
+    "amount_bdt": r"\d+(\.\d{1,2})?",
+    "payment_method": r"Card|Mobile Banking|Bank Transfer",
+    "failed_attempts": r"\d+",
+    "account_age_days": r"\d+",
+    "identity_status": r"Verified|Pending|Missing",
+    "review_status": r"Not Reviewed|Confirmed Suspicious|Confirmed Legitimate|Inconclusive",
+}
 
-# Review-priority labels, from lowest to highest (FR-05).
-PRIORITY_LABELS = (
-    "Low Priority",
-    "Moderate Priority",
-    "High Priority",
-    "Very High Priority",
-)
+# review_status may be blank, but a nonblank value must match its regex.
+OPTIONAL_FIELDS = ["review_status"]
 
-# ---------------------------------------------------------------------------
-# Screening status values (data-quality policy, spec section 6.3)
-# No record is ever deleted: every input row appears in the output.
-# ---------------------------------------------------------------------------
-STATUS_VALID = "Valid"  # no data-quality problems; will be scored
-STATUS_WARNING = "Warning"  # retained and scored, with a data-quality note
-STATUS_EXCLUDED = "Excluded from Scoring"  # retained in the output but not scored
+STATUS_VALID = "Valid"
+STATUS_INVALID = "Invalid"
 
+# Risk thresholds and weights. These are illustrative project assumptions.
+AMOUNT_THRESHOLD = 100_000
+FAILED_ATTEMPTS_THRESHOLD = 3
+NEW_ACCOUNT_DAYS = 30
 
-# ---------------------------------------------------------------------------
-# Screening configuration (spec sections 7 and 8)
-# ---------------------------------------------------------------------------
-@dataclass(frozen=True)
-class RiskConfig:
-    """Thresholds, weights and priority bands for rule-based screening.
+HIGH_AMOUNT_WEIGHT = 2
+FAILED_ATTEMPTS_WEIGHT = 2
+NEW_ACCOUNT_WEIGHT = 1
+IDENTITY_ISSUE_WEIGHT = 2
 
-    IMPORTANT: every value below is an experimental assumption chosen to
-    demonstrate the application. None of them is an industry standard or a
-    validated risk threshold.
+MODERATE_MIN_SCORE = 2
+HIGH_MIN_SCORE = 4
+VERY_HIGH_MIN_SCORE = 6
 
-    Why each rule exists (illustrative reasoning):
-    - High amount: unusually large transactions can deserve a closer look.
-    - Failed attempts: repeated failures may indicate guessing or misuse.
-    - New account: little history makes behaviour harder to judge.
-    - Identity issue: unverified identity weakens confidence in the customer.
-
-    Priority bands: a score below `moderate_min_score` is Low Priority;
-    each higher band starts at its own minimum score.
-    """
-
-    # Rule thresholds
-    amount_threshold: int = 100_000  # triggers when amount_bdt > this
-    failed_attempts_threshold: int = 3  # triggers when failed_attempts >= this
-    new_account_days: int = 30  # triggers when account_age_days < this
-
-    # Rule weights (risk score = sum of weights of triggered rules)
-    weight_high_amount: int = 2
-    weight_failed_attempts: int = 2
-    weight_new_account: int = 1
-    weight_identity_issue: int = 2
-
-    # A transaction is "flagged" when its score reaches this value
-    flag_min_score: int = 1
-
-    # Priority bands (minimum score for each band)
-    moderate_min_score: int = 2
-    high_min_score: int = 4
-    very_high_min_score: int = 6
+# Rule names are used in the transaction explanations and summary report.
+RULE_NAMES = [
+    "Large transaction amount",
+    "Multiple failed attempts",
+    "New account",
+    "Identity verification issue",
+]

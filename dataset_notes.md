@@ -13,7 +13,7 @@ These are experimental placeholders, not industry standards (see spec sections 7
 | New account | `account_age_days` < 30 | 1 |
 | Identity issue | `identity_status` is Pending or Missing | 2 |
 
-Maximum possible score: 7. Priority bands (Low to Very High) are defined later, in the Phase 4 configuration.
+Maximum possible score: 7. Priority bands: 0-1 Low, 2-3 Moderate, 4-5 High, 6-7 Very High. A transaction is flagged when at least one rule triggers.
 
 ## Row guide
 
@@ -66,7 +66,7 @@ Row numbers are data rows, not file lines (the header is file line 1, so data ro
 
 ### Group E: invalid or problematic rows (rows 26-38)
 
-These must be reported as data-quality issues, not scored as risk indicators. Whether each is rejected, excluded from scoring, or retained with a warning is decided in Phase 2.
+All 13 are set aside as Invalid: they stay in the output with the reason written down, but they are not scored. Format problems are caught by the regex checks in `config.py`.
 
 | Row | ID | Problem |
 |---|---|---|
@@ -79,7 +79,7 @@ These must be reported as data-quality issues, not scored as risk indicators. Wh
 | 32 | TXN1032 | Non-integer failed attempts (2.5) |
 | 33 | TXN1033 | Wrong date format (`15/05/2026`) |
 | 34 | TXN1034 | Impossible date (`2026-02-30`) |
-| 35 | TXN1035 | Invalid payment method (`Cash`); also a blank review_status, which the spec allows |
+| 35 | TXN1035 | Invalid payment method (`Cash`); the blank review_status on this row is allowed by the spec |
 | 36 | TXN1036 | Negative account age (-15) |
 | 37 | TXN1037 | Invalid identity status (`Unverified`) |
 | 38 | TXN1038 | Missing (blank) amount |
@@ -94,3 +94,11 @@ These must be reported as data-quality issues, not scored as risk indicators. Wh
   - Rows with at least one rule triggered: 14
   - Rule frequencies: high amount 7, failed attempts 6, new account 5, identity issue 5
 - Known review outcomes: 5 (rows 5, 14, 17, 18, 19)
+
+## Expected screening results (used by the automated tests)
+
+- Valid (scored): 25. Invalid (set aside): 13.
+- Flagged for review: 14 (56.0% of the 25 scored records).
+- Priority distribution: Low 13, Moderate 8, High 2, Very High 2.
+- Review queue order: TXN1019, TXN1018, TXN1017, TXN1015, TXN1016, TXN1014, TXN1009, TXN1021, TXN1013, TXN1012, TXN1023, TXN1010, TXN1025, TXN1011.
+- Ties are broken by larger amount first, then transaction ID.
