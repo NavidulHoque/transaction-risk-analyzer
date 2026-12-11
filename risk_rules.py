@@ -15,7 +15,6 @@ from config import (
     VERY_HIGH_MIN_SCORE
 )
 
-
 class TransactionRiskAnalyzer:
     """Screen valid transactions using four transparent, weighted conditions."""
 

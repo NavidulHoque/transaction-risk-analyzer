@@ -20,14 +20,14 @@ class TransactionValidator:
         # 1. Check missing values and regex formats.
         for column, pattern in FIELD_FORMATS.items():
             values = table[column].str.strip()
-            blank_rows = values == ""
-            wrong_format_rows = ~values.str.fullmatch(pattern)
+            is_blank_rows = values == ""
+            is_wrong_format_rows = ~values.str.fullmatch(pattern)
 
             for index_row in table.index:
-                if blank_rows.loc[index_row]:
+                if is_blank_rows.loc[index_row]:
                     problems[index_row].append(f"{column} is missing")
 
-                elif wrong_format_rows.loc[index_row]:
+                elif is_wrong_format_rows.loc[index_row]:
                     problems[index_row].append(
                         f"{column} has an invalid format or value"
                     )

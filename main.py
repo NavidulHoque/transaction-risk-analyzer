@@ -18,7 +18,7 @@ MENU = """
 """
 
 class ScreeningApp:
-    """Coordinate loading, validation, screening, reporting and exporting."""
+    """Coordinate loading, validation, screening and exporting."""
 
     def __init__(self, input_path: str = "transactions.csv", output_path: str = "review_results.csv"):
         self.input_path = input_path
@@ -65,8 +65,8 @@ class ScreeningApp:
         statuses = self.validated_data["screening_status"]
 
         print(f"Loaded {len(table)} records from '{self.input_path}'.")
-        print(f"  Valid: {(statuses == STATUS_VALID).sum()}")
-        print(f"  Invalid (set aside, not scored): {(statuses == STATUS_INVALID).sum()}")
+        print(f"Valid: {(statuses == STATUS_VALID).sum()}")
+        print(f"Invalid (set aside, not scored): {(statuses == STATUS_INVALID).sum()}")
 
     def screen_transactions(self) -> None:
         """Apply the risk rules to valid transactions."""
